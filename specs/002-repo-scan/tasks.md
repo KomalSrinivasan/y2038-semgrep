@@ -6,4 +6,4 @@
 - [x] T004 Ledger row added before paid run
 - [x] T005 Full scan: 50 repos per language (background)
 - [x] T006 Triage all WARNING findings
-- [ ] T007 Summary reviewed; real findings picked for week 3 PRs
+- [x] T007 Summary reviewed; real findings picked for week 3 PRs
