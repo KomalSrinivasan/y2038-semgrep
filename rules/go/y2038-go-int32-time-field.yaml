@@ -19,3 +19,6 @@ rules:
       - metavariable-regex:
           metavariable: $F
           regex: ^(?:.*(?i:timestamp|epoch|unix_?time|expir(?:y|es|ation)|deadline).*|.*(?:_ts|Ts|_at|[a-z]At)|ts|(?i:(?:start|end|create|update|modif|delet|issu|login|seen)\w*?_?(?:time|ts)))$
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(?![A-Z0-9_]+$)(?!.*(?i:days|hours|minutes|seconds|secs|millis|duration|ttl|timeout|interval|until|count|window|delay)).*$

@@ -12,4 +12,6 @@ type Token struct {
 	UpdatedAt int64
 	// ok: y2038-go-int32-time-field
 	Retries int32
+	// ok: y2038-go-int32-time-field
+	ExpiryDays int32
 }

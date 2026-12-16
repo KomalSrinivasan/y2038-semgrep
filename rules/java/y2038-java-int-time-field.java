@@ -14,4 +14,8 @@ class Session {
     private int status;
     // ok: y2038-java-int-time-field
     private int retryCount;
+    // ok: y2038-java-int-time-field
+    private static final int DAYS_UNTIL_EXPIRATION = 4;
+    // ok: y2038-java-int-time-field
+    private int sessionTimeoutTs;
 }
