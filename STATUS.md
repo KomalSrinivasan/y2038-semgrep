@@ -14,8 +14,13 @@ Updated 2026-12-16.
   - dbeaver/dbeaver issue #43490, PR #43491
   - gorhill/uBlock PR #3975
 
+  - semgrep/semgrep-rules PR #4287 (8 rules into the registry; sign Semgrep CLA when asked; registry copy under Semgrep Rules License, own repo stays MIT)
+- Drafts ready (gitignored, in results/): writeup.md, linkedin-post.md, registry-pr.md.
+
 ## Pending
-- Watch the 4 PRs: CLA bots, review comments, CI.
+- Watch the 5 PRs: CLA bots, review comments, CI.
+- When the first PR merges: fill the [UPDATE WHEN MERGED] line, publish writeup on komalvardhan.com (canonical) + Medium cross-post, then the LinkedIn post linking it.
+- Scan round 2 (repos 51 to 100 per language) running; then triage and pick next PR targets.
 - (done) spendTime noise fixed with word-boundary prefix.
 - (done) README rewritten.
 - Week 3: PRs, writeup + LinkedIn post (humanize), Semgrep registry submission.
