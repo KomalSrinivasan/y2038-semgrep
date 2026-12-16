@@ -1,5 +1,7 @@
 # y2038-semgrep
 
+[![checks](https://github.com/KomalSrinivasan/y2038-semgrep/actions/workflows/test.yml/badge.svg)](https://github.com/KomalSrinivasan/y2038-semgrep/actions/workflows/test.yml) [![release](https://img.shields.io/github/v/release/KomalSrinivasan/y2038-semgrep)](https://github.com/KomalSrinivasan/y2038-semgrep/releases) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Semgrep rules that catch Year 2038 bugs: Unix timestamps stored in a signed 32-bit integer. That integer runs out at **2038-01-19 03:14:07 UTC** and the next second reads as December 1901.
 
 The C/C++ side of this is already covered by the [cppcheck y2038 addon](https://sources.debian.org/src/cppcheck/2.20.0-2/addons/doc/y2038.md). These rules cover the languages most code is written in now: Python, Java, Go, JavaScript/TypeScript, SQL and protobuf.
@@ -55,6 +57,8 @@ semgrep --test rules/
 Each rule `rules/<lang>/<id>.yaml` has a test file next to it. `ruleid:` lines must fire and `ok:` lines must not.
 
 `scan/` holds the scripts I used for the repo scan: `scan.py` clones and scans the top repos one at a time, and `triage.py` sorts hits into real and false positive before I check them by hand.
+
+Contributions welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Roadmap: [project board](https://github.com/users/KomalSrinivasan/projects/3).
 
 ## License
 

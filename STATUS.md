@@ -17,7 +17,10 @@ Updated 2026-12-16.
   - semgrep/semgrep-rules PR #4287 (8 rules into the registry; sign Semgrep CLA when asked; registry copy under Semgrep Rules License, own repo stays MIT)
 - Drafts ready (gitignored, in results/): writeup.md, linkedin-post.md, registry-pr.md.
 
+- Repo setup (2026-12-16): issue forms, PR template, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CODEOWNERS, CI (rules/python/style), dependabot, 12 labels, Discussions, private vuln reporting, main protected (admin bypass), project board https://github.com/users/KomalSrinivasan/projects/3, issues #3 to #9, release v0.1.0.
+
 ## Pending
+- Work the board: issues #3 to #9 (good first: #3 putInt, #6 Kotlin).
 - Watch the 5 PRs: CLA bots, review comments, CI.
 - When the first PR merges: fill the [UPDATE WHEN MERGED] line, publish writeup on komalvardhan.com (canonical) + Medium cross-post, then the LinkedIn post linking it.
 - Scan round 2 done (500 repos total, $0.033 triage). seaweedfs issue opened: https://github.com/seaweedfs/seaweedfs/issues/13988 (offer int64 PR if maintainers agree).
