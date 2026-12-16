@@ -18,4 +18,15 @@ class Session {
     private static final int DAYS_UNTIL_EXPIRATION = 4;
     // ok: y2038-java-int-time-field
     private int sessionTimeoutTs;
+    // ok: y2038-java-int-time-field
+    private int lengthAt;
+    // ok: y2038-java-int-time-field
+    private int currentEpoch;
+
+    void parse() {
+        // ok: y2038-java-int-time-field
+        int startAt = 0;
+        // ok: y2038-java-int-time-field
+        int timestampStart = 1;
+    }
 }

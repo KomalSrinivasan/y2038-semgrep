@@ -17,5 +17,13 @@ class Demo {
         int f = (int) (elapsedMillis / 1000);
         // ok: y2038-java-int-cast-epoch
         int g = (int) list.size();
+        // ok: y2038-java-int-cast-epoch
+        int seed = (int) System.currentTimeMillis();
+        // ok: y2038-java-int-cast-epoch
+        int took = (int) ((System.currentTimeMillis() - start) / 1000);
+        // ok: y2038-java-int-cast-epoch
+        int secs = (int) TimeUnit.MILLISECONDS.toSeconds(timeoutMs);
+        // ruleid: y2038-java-int-cast-epoch
+        int now = ((int) (System.currentTimeMillis() / 1000)) + offset;
     }
 }

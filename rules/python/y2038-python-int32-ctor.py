@@ -17,3 +17,7 @@ e = np.int64(time.time())
 f = np.int32(count)
 # ok: y2038-python-int32-ctor
 g = int(time.time())
+# ok: y2038-python-int32-ctor
+h = np.array(all_ts, dtype=np.int32)
+# ok: y2038-python-int32-ctor
+xs = (p0 + (p1 - p0) * ts).astype(np.int32)
