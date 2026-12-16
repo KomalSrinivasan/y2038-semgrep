@@ -19,7 +19,7 @@ rules:
       - pattern-not-inside: static { ... }
       - metavariable-regex:
           metavariable: $F
-          regex: ^(?i:\w*?(?:created|updated|modified|deleted|expires|expired|expire|issued|started|ended|start|end|login|logged_?in|seen|sent|received|published|scheduled|refreshed|synced|closed|opened|completed|cancell?ed|last_?(?:login|seen|used|modified|access|accessed|update|updated|active|activity|run|sync)|valid_?(?:until|from)|not_?(?:after|before))_?(?:at|time|ts|timestamp|epoch|secs|seconds)|.*(?:timestamp|unix_?time|epoch_?(?:sec|second|ms|milli|time)|since_?epoch).*|expir(?:y|es|ation)|deadline)$
+          regex: ^(?:(?:\w*_|\w*[a-z0-9](?=[A-Z]))?(?i:(?:created|updated|modified|deleted|expires|expired|expire|issued|started|ended|start|end|login|logged_?in|seen|sent|received|published|scheduled|refreshed|synced|closed|opened|completed|cancell?ed|last_?(?:login|seen|used|modified|access|accessed|update|updated|active|activity|run|sync)|valid_?(?:until|from)|not_?(?:after|before))_?(?:at|time|ts|timestamp|epoch|secs|seconds))|(?i:.*(?:timestamp|unix_?time|epoch_?(?:sec|second|ms|milli|time)|since_?epoch).*|expir(?:y|es|ation)|deadline))$
       - metavariable-regex:
           metavariable: $F
           regex: ^(?![A-Z0-9_]+$)(?!.*(?i:days|hours|minutes|seconds|secs|millis|duration|ttl|timeout|interval|until|count|window|delay)).*$

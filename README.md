@@ -1,8 +1,10 @@
 # y2038-semgrep
 
-Semgrep rules that find Year 2038 bugs: timestamps squeezed into 32-bit integers, which overflow at **2038-01-19 03:14:07 UTC**.
+Semgrep rules that catch Year 2038 bugs: Unix timestamps stored in a signed 32-bit integer. That integer runs out at **2038-01-19 03:14:07 UTC** and the next second reads as December 1901.
 
-Covers Python, Java, Go, JavaScript/TypeScript, SQL and protobuf. For C/C++ use the [cppcheck y2038 addon](https://sources.debian.org/src/cppcheck/2.20.0-2/addons/doc/y2038.md).
+The C/C++ side of this is already covered by the [cppcheck y2038 addon](https://sources.debian.org/src/cppcheck/2.20.0-2/addons/doc/y2038.md). These rules cover the languages most code is written in now: Python, Java, Go, JavaScript/TypeScript, SQL and protobuf.
+
+You don't have to wait until 2038 to be hit. Anything that computes a date past January 2038 today (a 15-year loan, a long warranty, a far-off cert expiry) already overflows.
 
 ## Usage
 
@@ -11,24 +13,37 @@ uv tool install semgrep        # or: pip install semgrep / brew install semgrep
 semgrep --config rules/ /path/to/your/repo
 ```
 
+## Bugs found so far
+
+I ran these rules over the 250 most-starred Python, Java, Go, JS and TS repos on GitHub. The first fixes:
+
+| Project | What breaks after 2038 | Fix |
+|---|---|---|
+| microsoft/playwright | Pushing a file to an Android device throws | [#44806](https://github.com/microsoft/playwright/pull/44806) |
+| apache/dubbo | REST `int` arguments built from a `Date` wrap negative | [#16736](https://github.com/apache/dubbo/pull/16736) |
+| dbeaver/dbeaver | Dates written to integer columns become 1901 | [#43491](https://github.com/dbeaver/dbeaver/pull/43491) |
+| gorhill/uBlock | A throttle can stall for good | [#3975](https://github.com/gorhill/uBlock/pull/3975) |
+
 ## Rules
 
 | Rule | Severity | Flags |
 |---|---|---|
-| `y2038-python-struct-pack` | WARNING | `struct.pack("<i", time.time())` and friends |
+| `y2038-python-struct-pack` | WARNING | `struct.pack("<i", time.time())` and other signed 32-bit formats |
 | `y2038-python-int32-ctor` | WARNING | `np.int32(...)`, `.astype("int32")`, `ctypes.c_int32(...)` on time values |
 | `y2038-java-int-cast-epoch` | WARNING | `(int) (System.currentTimeMillis() / 1000)`, `(int) instant.getEpochSecond()` |
-| `y2038-java-int-time-field` | WARNING | `int createdAt;` |
+| `y2038-java-int-time-field` | WARNING | class fields like `int createdAt;` |
 | `y2038-go-int32-unix` | WARNING | `int32(t.Unix())` |
-| `y2038-go-int32-time-field` | WARNING | struct field `ExpiresAt int32` |
+| `y2038-go-int32-time-field` | WARNING | struct fields like `ExpiresAt int32` |
 | `y2038-js-bitwise-truncate` | WARNING | `(Date.now() / 1000) \| 0`, `~~(...)` |
 | `y2038-js-write-int32` | WARNING | `buf.writeInt32BE(timestamp)`, `view.setInt32(0, ts)` |
-| `y2038-sql-int-epoch-column` | WARNING | `created_at INT` (`INTEGER` skipped: 64-bit on SQLite) |
-| `y2038-sql-mysql-timestamp` | INFO | MySQL `TIMESTAMP` columns (safe on PostgreSQL) |
+| `y2038-sql-int-epoch-column` | WARNING | `created_at INT` (`INTEGER` is skipped, it's 64-bit on SQLite) |
+| `y2038-sql-mysql-timestamp` | INFO | MySQL `TIMESTAMP` columns (fine on PostgreSQL) |
 | `y2038-proto-int32-time-field` | WARNING | `int32 created_at = 1;` |
-| `y2038-proto-uint32-time-field` | INFO | `uint32 sent_at = 1;` (2106 limit) |
+| `y2038-proto-uint32-time-field` | INFO | `uint32 sent_at = 1;` (lasts until 2106) |
 
-Rules fire only when the value looks like a time (time API call, or names like `created_at`, `expiresAt`, `timestamp`). They miss generic names on purpose, so false alarms stay low.
+The rules only fire when the value looks like a time: a time API call, or a name like `created_at`, `expiresAt` or `timestamp`. A timestamp hiding in a variable called `x` gets missed on purpose. I'd rather miss a few than bury real bugs in noise.
+
+Some hits are fine by design: file formats and protocols that fix a field at 32 bits (PE headers, RTP, DNS RRSIG), seeds built from the clock, and durations. Expect to skim the results.
 
 ## Development
 
@@ -37,7 +52,9 @@ semgrep --validate --config rules/
 semgrep --test rules/
 ```
 
-Each rule `rules/<lang>/<id>.yaml` has a test file next to it with `ruleid:` (must fire) and `ok:` (must not fire) comments.
+Each rule `rules/<lang>/<id>.yaml` has a test file next to it. `ruleid:` lines must fire and `ok:` lines must not.
+
+`scan/` holds the scripts I used for the repo scan: `scan.py` clones and scans the top repos one at a time, and `triage.py` sorts hits into real and false positive before I check them by hand.
 
 ## License
 

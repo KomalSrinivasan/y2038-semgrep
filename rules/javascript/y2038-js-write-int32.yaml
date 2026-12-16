@@ -18,4 +18,4 @@ rules:
           pattern-either:
             - pattern: Date.now()
             - pattern: $D.getTime()
-            - pattern-regex: (?i:\b\w*?(?:created|updated|modified|deleted|expires|expired|expire|issued|started|ended|start|end|login|logged_?in|seen|sent|received|published|scheduled|refreshed|synced|closed|opened|completed|cancell?ed|last_?(?:login|seen|used|modified|access|accessed|update|updated|active|activity|run|sync)|valid_?(?:until|from)|not_?(?:after|before))_?(?:at|time|ts|timestamp|epoch|secs|seconds)\b(?!\s*\()|timestamp|unix_?time|epoch_?(?:sec|second|ms|milli|time)|since_?epoch)
+            - pattern-regex: \b(?:\w*_|\w*[a-z0-9](?=[A-Z]))?(?i:(?:created|updated|modified|deleted|expires|expired|expire|issued|started|ended|start|end|login|logged_?in|seen|sent|received|published|scheduled|refreshed|synced|closed|opened|completed|cancell?ed|last_?(?:login|seen|used|modified|access|accessed|update|updated|active|activity|run|sync)|valid_?(?:until|from)|not_?(?:after|before))_?(?:at|time|ts|timestamp|epoch|secs|seconds))\b(?!\s*\()|(?i:timestamp|unix_?time|epoch_?(?:sec|second|ms|milli|time)|since_?epoch)

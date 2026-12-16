@@ -21,6 +21,10 @@ class Session {
     // ok: y2038-java-int-time-field
     private int lengthAt;
     // ok: y2038-java-int-time-field
+    private int spendTime;
+    // ruleid: y2038-java-int-time-field
+    private int sessionCreatedAt;
+    // ok: y2038-java-int-time-field
     private int currentEpoch;
 
     void parse() {

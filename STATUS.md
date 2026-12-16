@@ -16,8 +16,8 @@ Updated 2026-12-16.
 
 ## Pending
 - Watch the 4 PRs: CLA bots, review comments, CI.
-- Rule noise: `spendTime` matched via "end"+"Time" (prefix not word-bounded). Fix verb prefix to require `_` or camel boundary.
-- README humanize pass (repo already public).
+- (done) spendTime noise fixed with word-boundary prefix.
+- (done) README rewritten.
 - Week 3: PRs, writeup + LinkedIn post (humanize), Semgrep registry submission.
 
 ## Blocked
