@@ -1,5 +1,10 @@
 """LLM triage of y2038 findings with a hard USD cap. Resumable. Run: uv run --with anthropic python scan/triage.py"""
-import argparse, json, os, pathlib, re, sys
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "results"
@@ -28,7 +33,7 @@ def key(f):
 
 
 def parse(text):
-    m = re.search(r"\{.*\}", text, re.S)
+    m = re.search(r"\{.*\}", text, re.DOTALL)
     try:
         d = json.loads(m.group()) if m else {}
     except json.JSONDecodeError:

@@ -1,5 +1,10 @@
 """Scan top GitHub repos with the y2038 rules. Resumable; one clone on disk at a time."""
-import argparse, json, pathlib, shutil, subprocess, tempfile
+import argparse
+import json
+import pathlib
+import shutil
+import subprocess
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "results"
@@ -8,7 +13,7 @@ EXCLUDES = ["node_modules", "vendor", "third_party", "dist", "build", "venv", ".
 
 
 def sh(*cmd, **kw):
-    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+    return subprocess.run(cmd, capture_output=True, text=True, check=False, **kw)
 
 
 def top_repos(lang, n):

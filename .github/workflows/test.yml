@@ -1,10 +1,38 @@
-name: test
-on: [push, pull_request]
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
 jobs:
   rules:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - run: pip install semgrep
-      - run: semgrep --validate --config rules/
-      - run: semgrep --test rules/
+      - name: Validate rules
+        run: semgrep --validate --config rules/
+      - name: Rule tests
+        run: semgrep --test rules/
+      - name: Scan this repo's own scripts
+        run: semgrep --config rules/ --error --metrics off scan/
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - name: Lint
+        run: uvx ruff check scan/
+      - name: Triage self-test
+        run: python3 scan/triage.py --check
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: No em dashes
+        run: |
+          if git ls-files | grep -vE '^\.(claude|specify)/' | xargs grep -n $'\xe2\x80\x94'; then
+            echo "::error::Em dash found, use a hyphen, comma or period"
+            exit 1
+          fi

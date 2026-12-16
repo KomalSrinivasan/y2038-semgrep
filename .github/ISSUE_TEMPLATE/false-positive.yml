@@ -1,0 +1,26 @@
+name: False positive
+description: A rule fired on code that is not a Year 2038 bug
+labels: [false-positive]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      placeholder: y2038-java-int-time-field
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that was flagged
+      description: The smallest snippet that reproduces it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is safe
+      description: For example, it is a duration, an index, a protocol field fixed at 32 bits, or a seed.
+    validations:
+      required: true

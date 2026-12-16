@@ -1,0 +1,24 @@
+name: New rule or language
+description: Propose a new pattern or language to cover
+labels: [new-rule]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language or format
+      placeholder: Kotlin, C#, Rust, Avro, ...
+    validations:
+      required: true
+  - type: textarea
+    id: pattern
+    attributes:
+      label: Pattern to catch
+      description: Show bad code and what the safe version looks like.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Real-world example
+      description: A link to this pattern in a public repo, if you have one.
