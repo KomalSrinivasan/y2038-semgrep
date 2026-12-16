@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+message Ping {
+  // ruleid: y2038-proto-uint32-time-field
+  uint32 sent_at = 1;
+  // ruleid: y2038-proto-uint32-time-field
+  fixed32 start_time = 2;
+  // ok: y2038-proto-uint32-time-field
+  uint32 sequence = 3;
+  // ok: y2038-proto-uint32-time-field
+  int32 created_at = 4;
+}

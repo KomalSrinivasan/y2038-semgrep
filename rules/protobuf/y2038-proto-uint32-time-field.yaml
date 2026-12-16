@@ -1,0 +1,13 @@
+rules:
+  - id: y2038-proto-uint32-time-field
+    languages: [generic]
+    severity: INFO
+    message: >-
+      Timestamp-named protobuf field is unsigned 32-bit. Safe past 2038 but overflows in 2106,
+      and readers that treat it as signed break in 2038. Prefer int64 or google.protobuf.Timestamp.
+    metadata:
+      category: correctness
+      references: [https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp]
+    paths:
+      include: ["*.proto"]
+    pattern-regex: (?m)^\s*(?:optional\s+|repeated\s+)?(?:uint32|fixed32)\s+\w*(?:_at|_ts|timestamp|epoch|expires|expiry|deadline|(?:create|update|delete|expire|start|end|event|commit)_time)\s*=

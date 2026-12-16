@@ -1,0 +1,13 @@
+rules:
+  - id: y2038-proto-int32-time-field
+    languages: [generic]
+    severity: WARNING
+    message: >-
+      Timestamp-named protobuf field is a signed 32-bit type. Epoch seconds overflow at
+      2038-01-19 03:14:07 UTC. Use int64 or google.protobuf.Timestamp.
+    metadata:
+      category: correctness
+      references: [https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp]
+    paths:
+      include: ["*.proto"]
+    pattern-regex: (?m)^\s*(?:optional\s+|repeated\s+)?(?:int32|sint32|sfixed32)\s+\w*(?:_at|_ts|timestamp|epoch|expires|expiry|deadline|(?:create|update|delete|expire|start|end|event|commit)_time)\s*=

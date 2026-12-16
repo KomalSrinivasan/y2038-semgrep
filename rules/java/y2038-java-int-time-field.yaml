@@ -1,0 +1,19 @@
+rules:
+  - id: y2038-java-int-time-field
+    languages: [java]
+    severity: WARNING
+    message: >-
+      Field or variable $F looks like a timestamp but is a 32-bit int. It overflows at
+      2038-01-19 03:14:07 UTC. Use long or java.time.Instant.
+    metadata:
+      category: correctness
+      references: [https://en.wikipedia.org/wiki/Year_2038_problem]
+    patterns:
+      - pattern-either:
+          - pattern: int $F;
+          - pattern: int $F = $V;
+          - pattern: Integer $F;
+          - pattern: Integer $F = $V;
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(?:.*(?i:timestamp|epoch|unix_?time|expir(?:y|es|ation)|deadline).*|.*(?:_ts|Ts|_at|[a-z]At)|ts|(?i:(?:start|end|create|update|modif|delet|issu|login|seen)\w*?_?(?:time|ts)))$

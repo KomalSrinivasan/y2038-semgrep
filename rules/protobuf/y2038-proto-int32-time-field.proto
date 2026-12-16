@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+message Event {
+  // ruleid: y2038-proto-int32-time-field
+  int32 created_at = 1;
+  // ruleid: y2038-proto-int32-time-field
+  optional sfixed32 expire_time = 2;
+  // ruleid: y2038-proto-int32-time-field
+  sint32 unix_timestamp = 3;
+  // ok: y2038-proto-int32-time-field
+  int64 updated_at = 4;
+  // ok: y2038-proto-int32-time-field
+  int32 retry_count = 5;
+}

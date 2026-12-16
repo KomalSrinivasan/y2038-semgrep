@@ -1,0 +1,21 @@
+rules:
+  - id: y2038-go-int32-time-field
+    languages: [go]
+    severity: WARNING
+    message: >-
+      Struct field $F looks like a timestamp but is int32. It overflows at
+      2038-01-19 03:14:07 UTC. Use int64 or time.Time.
+    metadata:
+      category: correctness
+      references: [https://en.wikipedia.org/wiki/Year_2038_problem]
+    patterns:
+      - pattern: |
+          type $S struct {
+            ...
+            $F int32
+            ...
+          }
+      - focus-metavariable: $F
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(?:.*(?i:timestamp|epoch|unix_?time|expir(?:y|es|ation)|deadline).*|.*(?:_ts|Ts|_at|[a-z]At)|ts|(?i:(?:start|end|create|update|modif|delet|issu|login|seen)\w*?_?(?:time|ts)))$

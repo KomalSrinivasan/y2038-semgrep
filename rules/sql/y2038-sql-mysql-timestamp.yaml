@@ -1,0 +1,13 @@
+rules:
+  - id: y2038-sql-mysql-timestamp
+    languages: [generic]
+    severity: INFO
+    message: >-
+      In MySQL (and MariaDB before 11.5) a TIMESTAMP column cannot hold values after
+      2038-01-19 03:14:07 UTC. Use DATETIME. Safe on PostgreSQL. Double-quoted column names are skipped as non-MySQL.
+    metadata:
+      category: correctness
+      references: [https://dev.mysql.com/doc/refman/8.4/en/datetime.html]
+    paths:
+      include: ["*.sql"]
+    pattern-regex: (?im)^\s*`?\w+`?\s+TIMESTAMP\b(?!\s+WITH)
