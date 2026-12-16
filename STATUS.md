@@ -20,7 +20,8 @@ Updated 2026-12-16.
 ## Pending
 - Watch the 5 PRs: CLA bots, review comments, CI.
 - When the first PR merges: fill the [UPDATE WHEN MERGED] line, publish writeup on komalvardhan.com (canonical) + Medium cross-post, then the LinkedIn post linking it.
-- Scan round 2 (repos 51 to 100 per language) running; then triage and pick next PR targets.
+- Scan round 2 done (500 repos total, $0.033 triage). seaweedfs issue opened: https://github.com/seaweedfs/seaweedfs/issues/13988 (offer int64 PR if maintainers agree).
+- Rule tweak later: skip int cast written via ByteBuffer.putInt (unsigned-safe until 2106, thingsboard case).
 - (done) spendTime noise fixed with word-boundary prefix.
 - (done) README rewritten.
 - Week 3: PRs, writeup + LinkedIn post (humanize), Semgrep registry submission.
