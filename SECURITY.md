@@ -1,7 +1,19 @@
-# Security
+# Security policy
 
-This repo ships static-analysis rules and two small scripts, so it has little attack surface of its own.
+## Reporting a vulnerability
 
-If you find a problem in the scripts (for example, the scanner running something it shouldn't), please use GitHub's private vulnerability reporting on this repo instead of a public issue.
+Report privately through GitHub: https://github.com/KomalSrinivasan/y2038-semgrep/security/advisories/new
 
-If these rules help you find a Year 2038 bug in someone else's project that has security impact (expired tokens accepted, sessions that never expire), report it to that project privately first.
+Please don't open a public issue for security problems. I aim to reply within 7 days and to ship a fix or a clear answer within 30 days.
+
+## Scope
+
+This repo ships Semgrep rules and two small scripts (`scan/`), so its own attack surface is small. In scope: anything in `scan/` that could run untrusted code, leak a credential, or write outside its working folder.
+
+## Bugs found in other projects
+
+If these rules lead you to a Year 2038 bug with security impact in someone else's project (expired tokens accepted, sessions that never expire), report it to that project privately first.
+
+## Supported versions
+
+Only the latest release gets fixes.
