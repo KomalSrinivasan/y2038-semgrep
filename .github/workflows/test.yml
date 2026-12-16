@@ -9,7 +9,7 @@ jobs:
   rules:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: pip install semgrep
       - name: Validate rules
         run: semgrep --validate --config rules/
@@ -20,7 +20,7 @@ jobs:
   python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - name: Lint
         run: uvx ruff check scan/
@@ -29,7 +29,7 @@ jobs:
   style:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: No em dashes
         run: |
           if git ls-files | grep -vE '^\.(claude|specify)/' | xargs grep -n $'\xe2\x80\x94'; then
