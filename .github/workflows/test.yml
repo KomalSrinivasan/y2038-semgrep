@@ -1,0 +1,10 @@
+name: test
+on: [push, pull_request]
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install semgrep
+      - run: semgrep --validate --config rules/
+      - run: semgrep --test rules/

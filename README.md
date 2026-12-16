@@ -38,3 +38,7 @@ semgrep --test rules/
 ```
 
 Each rule `rules/<lang>/<id>.yaml` has a test file next to it with `ruleid:` (must fire) and `ok:` (must not fire) comments.
+
+## License
+
+MIT
