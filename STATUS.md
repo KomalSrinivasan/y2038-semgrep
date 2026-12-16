@@ -20,7 +20,9 @@ Updated 2026-12-16.
 - Repo setup (2026-12-16): issue forms, PR template, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CODEOWNERS, CI (rules/python/style), dependabot, 12 labels, Discussions, private vuln reporting, main protected (admin bypass), project board https://github.com/users/KomalSrinivasan/projects/3, issues #3 to #9, release v0.1.0.
 
 ## Pending
-- Work the board: issues #3 to #9 (good first: #3 putInt, #6 Kotlin).
+- Work the board: issues #3 to #21 (top picks: #10 GitHub Action, #11 pre-commit, #3 putInt).
+- Security (2026-12-16): CodeQL default setup, secret scanning + push protection, Dependabot alerts + security updates, OpenSSF Scorecard (6/10 at start; rises with age and CodeQL history), all actions pinned to SHAs, cubic kept as the only AI reviewer.
+- Optional (Komal): register at bestpractices.dev for the CII badge.
 - Watch the 5 PRs: CLA bots, review comments, CI.
 - When the first PR merges: fill the [UPDATE WHEN MERGED] line, publish writeup on komalvardhan.com (canonical) + Medium cross-post, then the LinkedIn post linking it.
 - Scan round 2 done (500 repos total, $0.033 triage). seaweedfs issue opened: https://github.com/seaweedfs/seaweedfs/issues/13988 (offer int64 PR if maintainers agree).
