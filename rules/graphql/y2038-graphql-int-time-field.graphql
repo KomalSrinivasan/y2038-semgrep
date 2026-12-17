@@ -31,3 +31,17 @@ input EventFilter {
   # ruleid: y2038-graphql-int-time-field
   lastSeenAt: Int
 }
+
+type Inline {
+  # ruleid: y2038-graphql-int-time-field
+  created_time: Int
+  # ruleid: y2038-graphql-int-time-field
+  updatedTime: Int
+  # ruleid: y2038-graphql-int-time-field
+  pingedAt: [[Int!]!]
+  # ruleid: y2038-graphql-int-time-field
+  posts(first: Int, createdAt: Int): [String]
+}
+
+# ruleid: y2038-graphql-int-time-field
+type Short { createdAt: Int }
