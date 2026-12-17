@@ -4,7 +4,7 @@
 
 Semgrep rules that catch Year 2038 bugs: Unix timestamps stored in a signed 32-bit integer. That integer runs out at **2038-01-19 03:14:07 UTC** and the next second reads as December 1901.
 
-The C/C++ side of this is already covered by the [cppcheck y2038 addon](https://sources.debian.org/src/cppcheck/2.20.0-2/addons/doc/y2038.md). These rules cover the languages most code is written in now: Python, Java, Go, JavaScript/TypeScript, SQL and protobuf.
+The C/C++ side of this is already covered by the [cppcheck y2038 addon](https://sources.debian.org/src/cppcheck/2.20.0-2/addons/doc/y2038.md). These rules cover the languages most code is written in now: Python, Java, Go, JavaScript/TypeScript, SQL, protobuf and GraphQL.
 
 You don't have to wait until 2038 to be hit. Anything that computes a date past January 2038 today (a 15-year loan, a long warranty, a far-off cert expiry) already overflows.
 
@@ -69,6 +69,7 @@ I ran these rules over the 500 most-starred Python, Java, Go, JS and TS repos on
 | `y2038-js-write-int32` | WARNING | `buf.writeInt32BE(timestamp)`, `view.setInt32(0, ts)` |
 | `y2038-sql-int-epoch-column` | WARNING | `created_at INT` (`INTEGER` is skipped, it's 64-bit on SQLite) |
 | `y2038-sql-mysql-timestamp` | INFO | MySQL `TIMESTAMP` columns (fine on PostgreSQL) |
+| `y2038-graphql-int-time-field` | WARNING | `createdAt: Int` (GraphQL `Int` is 32-bit by spec) |
 | `y2038-proto-int32-time-field` | WARNING | `int32 created_at = 1;` |
 | `y2038-proto-uint32-time-field` | INFO | `uint32 sent_at = 1;` (lasts until 2106) |
 

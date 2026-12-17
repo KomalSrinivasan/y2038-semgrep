@@ -1,0 +1,33 @@
+type Event {
+  # ruleid: y2038-graphql-int-time-field
+  createdAt: Int
+  # ruleid: y2038-graphql-int-time-field
+  expiresAt: Int!
+  # ruleid: y2038-graphql-int-time-field
+  updated_at(format: String): Int
+  # ruleid: y2038-graphql-int-time-field
+  unixTimestamp: Int
+  # ruleid: y2038-graphql-int-time-field
+  startTime: Int
+  # ruleid: y2038-graphql-int-time-field
+  seenAt: [Int!]
+  # ok: y2038-graphql-int-time-field
+  deletedAt: DateTime
+  # ok: y2038-graphql-int-time-field
+  publishedAt: Float
+  # ok: y2038-graphql-int-time-field
+  commitTime: Int64
+  # ok: y2038-graphql-int-time-field
+  format: Int
+  # ok: y2038-graphql-int-time-field
+  chat: Int
+  # ok: y2038-graphql-int-time-field
+  responseTime: Int
+  # ok: y2038-graphql-int-time-field
+  retryCount: Int
+}
+
+input EventFilter {
+  # ruleid: y2038-graphql-int-time-field
+  lastSeenAt: Int
+}

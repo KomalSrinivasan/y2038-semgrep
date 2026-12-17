@@ -3,4 +3,4 @@
   description: Find Year 2038 bugs (Unix timestamps in 32-bit integers)
   entry: scripts/pre-commit.sh
   language: script
-  types_or: [python, java, go, javascript, ts, sql, proto]
+  types_or: [python, java, go, javascript, ts, sql, proto, graphql]
