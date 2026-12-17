@@ -10,4 +10,6 @@ rules:
       references: [https://spec.graphql.org/October2021/#sec-Int]
     paths:
       include: ["*.graphql", "*.graphqls", "*.gql"]
-    pattern-regex: (?m)(?:^|[{(,])[ \t]*\w*(?:At|_at|[Tt]imestamp|[Ee]poch|[Ee]xpires|[Ee]xpiry|[Dd]eadline|(?:create|created|update|updated|delete|expire|start|end|event|commit)_?[Tt]ime)\s*(?:\([^)]*\))?\s*:\s*(?:\[\s*)*Int\b
+    patterns:
+      - pattern-regex: (?m)(?:^|[{(,])[ \t]*\w*(?:At|_at|[Tt]imestamp|[Ee]poch|[Ee]xpires|[Ee]xpiry|[Dd]eadline|(?:create|created|update|updated|delete|expire|start|end|event|commit)_?[Tt]ime)\s*(?:\([^)]*\))?\s*:\s*(?:\[\s*)*Int\b
+      - pattern-not-regex: (?m)#.*$

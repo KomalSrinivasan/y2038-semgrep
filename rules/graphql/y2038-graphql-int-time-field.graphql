@@ -45,3 +45,15 @@ type Inline {
 
 # ruleid: y2038-graphql-int-time-field
 type Short { createdAt: Int }
+
+# ok: y2038-graphql-int-time-field
+# Example: type T { createdAt: Int }
+type Commented {
+  # ok: y2038-graphql-int-time-field
+  id: ID # was createdAt: Int
+}
+
+type Trailing {
+  # ruleid: y2038-graphql-int-time-field
+  createdAt: Int # unix seconds
+}
