@@ -10,4 +10,4 @@ rules:
       references: [https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp]
     paths:
       include: ["*.proto"]
-    pattern-regex: (?m)^\s*(?:optional\s+|repeated\s+)?(?:int32|sint32|sfixed32)\s+\w*(?:_at|_ts|timestamp|epoch|expires|expiry|deadline|(?:create|update|delete|expire|start|end|event|commit)_time)\s*=
+    pattern-regex: (?m)^[ \t]*(?:optional\s+|repeated\s+)?(?:int32|sint32|sfixed32)\s+\w*(?:_at|_ts|timestamp|epoch|expires|expiry|deadline|(?:create|update|delete|expire|start|end|event|commit)_time)\s*=

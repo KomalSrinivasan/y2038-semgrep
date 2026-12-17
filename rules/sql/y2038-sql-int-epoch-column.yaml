@@ -10,4 +10,4 @@ rules:
       references: [https://en.wikipedia.org/wiki/Year_2038_problem]
     paths:
       include: ["*.sql"]
-    pattern-regex: (?im)^\s*[`"\[]?\w*(?:_at|_ts|timestamp|epoch|expires|expiry|deadline)[`"\]]?\s+(?:INT|INT4|MEDIUMINT)\b(?!\s*(?:\(\d+\)\s*)?UNSIGNED)
+    pattern-regex: (?im)^[ \t]*[`"\[]?\w*(?:_at|_ts|timestamp|epoch|expires|expiry|deadline)[`"\]]?\s+(?:INT|INT4|MEDIUMINT)\b(?!\s*(?:\(\d+\)\s*)?UNSIGNED)
