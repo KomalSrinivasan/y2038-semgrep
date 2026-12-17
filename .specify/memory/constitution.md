@@ -17,7 +17,7 @@ Rationale: false positives kill trust in a scanner faster than misses.
 
 ### IV. Lazy by Default
 Fewest files, no abstractions, no scaffolding for later. Stdlib and native tools first.
-Scripts are single-file Python with no new dependencies unless a rung of the ladder fails.
+Scripts are single-file Python with no new dependencies unless stdlib truly cannot do it.
 
 ### V. Scope Is Non-C
 C/C++ is out of scope; cppcheck's y2038 addon and the Clang y2k38-checker cover it.

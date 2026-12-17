@@ -85,7 +85,7 @@ def main():
         return f, parse(text), cost(r.usage)
 
     with ThreadPoolExecutor(8) as pool, tri_f.open("a") as out:
-        # ponytail: batches of 8, so spend can pass the cap by at most 8 calls (~$0.002)
+        # batches of 8, so spend can pass the cap by at most 8 calls (~$0.002)
         for i in range(0, len(todo), 8):
             if spent >= a.cap:
                 print(f"cap reached at ${spent:.4f}, stopping")
