@@ -1,6 +1,22 @@
 # Contributing
 
-Thanks for helping. The most useful contributions, in order:
+Thanks for helping. There are two ways in.
+
+## Bug hunt (start here)
+
+Find a Year 2038 bug in a project you actually use, get it fixed upstream, and get credited here.
+
+1. Run the rules on the project: `semgrep --config rules/ /path/to/project`
+2. Read each hit. Skip durations, random seeds, indexes and protocol fields that are 32 bits by design.
+3. Search the project's issues and recent commits for an existing fix.
+4. Report it upstream, or better, send a one-line fix. Follow their contribution rules.
+5. Open a **Found a 2038 bug** issue here with the link. Once it is reported, it goes in the README's Bugs found table with your name.
+
+Seaweedfs fixed the first one within a day: seaweedfs/seaweedfs#13988.
+
+## Improving the rules
+
+The most useful rule contributions, in order:
 
 1. **False positives.** A rule fired on safe code. Open an issue with the snippet, or send a PR that adds it as an `ok:` case and narrows the rule.
 2. **Missed bugs.** Real 32-bit timestamp code that no rule catches. Same idea, as a `ruleid:` case.

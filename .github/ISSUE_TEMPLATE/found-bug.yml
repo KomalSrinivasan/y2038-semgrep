@@ -1,0 +1,35 @@
+name: Found a 2038 bug in another project
+description: Log a real Year 2038 bug you found with these rules, so it can go in the Bugs found table
+labels: [bug-hunt]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Link to the code
+      description: A permalink to the exact line (press `y` on GitHub to get one).
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule that caught it
+      placeholder: y2038-java-int-cast-epoch
+  - type: textarea
+    id: impact
+    attributes:
+      label: What breaks after 2038-01-19 03:14:07 UTC
+      description: One or two sentences. Say why it is not a false positive (not a duration, seed, index or fixed 32-bit protocol field).
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream issue or PR
+      description: Link it once you have reported it to the project. Check their open issues first so you don't duplicate.

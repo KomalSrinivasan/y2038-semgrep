@@ -43,15 +43,17 @@ Uses `semgrep` if it is installed, otherwise runs a pinned copy through `uvx`.
 
 ## Bugs found so far
 
-I ran these rules over the 250 most-starred Python, Java, Go, JS and TS repos on GitHub. The first fixes:
+Found one yourself? See the bug hunt in [CONTRIBUTING.md](CONTRIBUTING.md) and get your name in this table.
 
-| Project | What breaks after 2038 | Report | Status |
-|---|---|---|---|
-| seaweedfs/seaweedfs | A mount taking over another can't replace its subscription | [#13988](https://github.com/seaweedfs/seaweedfs/issues/13988) | Fixed upstream in [#13995](https://github.com/seaweedfs/seaweedfs/pull/13995) |
-| microsoft/playwright | Pushing a file to an Android device throws | [#44806](https://github.com/microsoft/playwright/pull/44806) | Folded into [#44808](https://github.com/microsoft/playwright/issues/44808); Android path still open |
-| apache/dubbo | REST `int` arguments built from a `Date` wrap negative | [#16736](https://github.com/apache/dubbo/pull/16736) | Open |
-| dbeaver/dbeaver | Dates written to integer columns become 1901 | [#43491](https://github.com/dbeaver/dbeaver/pull/43491) | Approved once, awaiting merge |
-| gorhill/uBlock | A throttle can stall for good | [#3975](https://github.com/gorhill/uBlock/pull/3975) | Open |
+I ran these rules over the 500 most-starred Python, Java, Go, JS and TS repos on GitHub. The first fixes:
+
+| Project | What breaks after 2038 | Report | Status | Found by |
+|---|---|---|---|---|
+| seaweedfs/seaweedfs | A mount taking over another can't replace its subscription | [#13988](https://github.com/seaweedfs/seaweedfs/issues/13988) | Fixed upstream in [#13995](https://github.com/seaweedfs/seaweedfs/pull/13995) | @KomalSrinivasan |
+| microsoft/playwright | Pushing a file to an Android device throws | [#44806](https://github.com/microsoft/playwright/pull/44806) | Folded into [#44808](https://github.com/microsoft/playwright/issues/44808); Android path still open | @KomalSrinivasan |
+| apache/dubbo | REST `int` arguments built from a `Date` wrap negative | [#16736](https://github.com/apache/dubbo/pull/16736) | Open | @KomalSrinivasan |
+| dbeaver/dbeaver | Dates written to integer columns become 1901 | [#43491](https://github.com/dbeaver/dbeaver/pull/43491) | Approved once, awaiting merge | @KomalSrinivasan |
+| gorhill/uBlock | A throttle can stall for good | [#3975](https://github.com/gorhill/uBlock/pull/3975) | Open | @KomalSrinivasan |
 
 ## Rules
 
