@@ -1,6 +1,6 @@
 # y2038-semgrep
 
-[![checks](https://github.com/KomalSrinivasan/y2038-semgrep/actions/workflows/test.yml/badge.svg)](https://github.com/KomalSrinivasan/y2038-semgrep/actions/workflows/test.yml) [![release](https://img.shields.io/github/v/release/KomalSrinivasan/y2038-semgrep)](https://github.com/KomalSrinivasan/y2038-semgrep/releases) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/KomalSrinivasan/y2038-semgrep/badge)](https://scorecard.dev/viewer/?uri=github.com/KomalSrinivasan/y2038-semgrep) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![checks](https://github.com/KomalSrinivasan/y2038-semgrep/actions/workflows/test.yml/badge.svg)](https://github.com/KomalSrinivasan/y2038-semgrep/actions/workflows/test.yml) [![release](https://img.shields.io/github/v/release/KomalSrinivasan/y2038-semgrep)](https://github.com/KomalSrinivasan/y2038-semgrep/releases) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/KomalSrinivasan/y2038-semgrep/badge)](https://scorecard.dev/viewer/?uri=github.com/KomalSrinivasan/y2038-semgrep) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Marketplace](https://img.shields.io/badge/Marketplace-y2038--semgrep-blue?logo=github)](https://github.com/marketplace/actions/y2038-semgrep)
 
 Semgrep rules that catch Year 2038 bugs: Unix timestamps stored in a signed 32-bit integer. That integer runs out at **2038-01-19 03:14:07 UTC** and the next second reads as December 1901.
 
@@ -16,6 +16,8 @@ semgrep --config rules/ /path/to/your/repo
 ```
 
 ## GitHub Action
+
+Also on the [GitHub Marketplace](https://github.com/marketplace/actions/y2038-semgrep).
 
 ```yaml
 - uses: actions/checkout@v5
