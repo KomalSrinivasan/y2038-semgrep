@@ -1,7 +1,6 @@
 """LLM triage of y2038 findings with a hard USD cap. Resumable. Run: uv run --with anthropic python scan/triage.py"""
 import argparse
 import json
-import os
 import pathlib
 import re
 import sys
@@ -65,7 +64,7 @@ def main():
     if a.check:
         return check()
     import anthropic
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_CREDITS_API_KEY"])
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
     tri_f = OUT / "triage.jsonl"
     done = {json.loads(l)["key"] for l in tri_f.open()} if tri_f.exists() else set()
     todo, seen = [], set(done)

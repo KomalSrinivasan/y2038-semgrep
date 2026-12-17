@@ -7,7 +7,7 @@
 **Language**: Python 3 stdlib (scan), plus `anthropic` SDK via `uv run --with anthropic` (triage, no install)
 **Tools**: gh CLI (search, auth), git (shallow clone), semgrep
 **Storage**: `results/*.jsonl` (gitignored)
-**Constraints**: 12 GB free disk; spend cap USD 3; key from `ANTHROPIC_CREDITS_API_KEY`
+**Constraints**: one clone on disk at a time; spend cap USD 3 by default; key from `ANTHROPIC_API_KEY`
 
 ## Constitution Check
 

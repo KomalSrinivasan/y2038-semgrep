@@ -12,7 +12,7 @@
 
 ### User Story 1 - Scan popular repos (Priority: P1)
 
-Komal runs one command and gets every rule hit across the most-starred repos per language, with code context saved so the repos need not stay on disk.
+A maintainer runs one command and gets every rule hit across the most-starred repos per language, with code context saved so the repos need not stay on disk.
 
 **Independent Test**: Run with 2 repos per language; findings file has rows with repo, path, line, rule and context.
 
@@ -23,7 +23,7 @@ Komal runs one command and gets every rule hit across the most-starred repos per
 
 ### User Story 2 - Triage hits (Priority: P1)
 
-Each WARNING hit gets a verdict (real, false positive, unsure) with a one-line reason, so Komal only reviews likely bugs by hand.
+Each WARNING hit gets a verdict (real, false positive, unsure) with a one-line reason, so a maintainer only reviews likely bugs by hand.
 
 **Independent Test**: Triage a handful of findings; each gets a verdict; total spend is printed and never exceeds the cap.
 
@@ -33,7 +33,7 @@ A summary table: repos scanned, hits per rule, verdict counts, list of "real" fi
 
 ### Edge Cases
 
-- Disk is nearly full (12 GB free): one repo on disk at a time.
+- Limited disk: one repo on disk at a time.
 - Model returns invalid JSON: verdict "unsure", raw text kept.
 - Cap reached mid-run: stop cleanly, rerun resumes.
 
@@ -49,7 +49,7 @@ A summary table: repos scanned, hits per rule, verdict counts, list of "real" fi
 
 - **SC-001**: At least 200 repos scanned across 5 languages.
 - **SC-002**: 100% of WARNING findings get a verdict, or the run stops at the cap.
-- **SC-003**: Spend logged in the credits ledger and under the cap.
+- **SC-003**: Spend stays under the cap.
 - **SC-004**: At least 10 findings confirmed real by hand review (target, not gate).
 
 ## Assumptions

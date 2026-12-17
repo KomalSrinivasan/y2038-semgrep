@@ -15,7 +15,7 @@ A rule MUST only fire when the value is plausibly a timestamp (time API call, or
 like `ts`, `epoch`, `expires`, `created_at`). A noisy rule gets narrowed or deleted.
 Rationale: false positives kill trust in a scanner faster than misses.
 
-### IV. Lazy by Default (ponytail)
+### IV. Lazy by Default
 Fewest files, no abstractions, no scaffolding for later. Stdlib and native tools first.
 Scripts are single-file Python with no new dependencies unless a rung of the ladder fails.
 
@@ -28,13 +28,13 @@ Targets: Python, Java, Go, JavaScript/TypeScript, SQL, protobuf.
 - Rule IDs follow `y2038-<lang>-<what>` and severity `WARNING` unless data loss is certain (`ERROR`).
 - Every rule message names the 2038-01-19 03:14:07 UTC limit and the fix (64-bit type).
 - No em-dashes in any file.
-- Paid LLM triage runs (week 2) MUST have a hard cost cap in code and be logged in the credits ledger.
+- Paid LLM triage runs MUST have a hard cost cap in code.
 
 ## Development Workflow
 
 - Spec-kit flow: specify, plan, tasks, implement.
 - Done means: `semgrep --test rules/` green and `semgrep --validate --config rules/` clean.
-- Conventional Commits; Komal is sole author.
+- Conventional Commits.
 
 ## Governance
 
