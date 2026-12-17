@@ -50,9 +50,9 @@ I ran these rules over the 500 most-starred Python, Java, Go, JS and TS repos on
 | Project | What breaks after 2038 | Report | Status | Found by |
 |---|---|---|---|---|
 | seaweedfs/seaweedfs | A mount taking over another can't replace its subscription | [#13988](https://github.com/seaweedfs/seaweedfs/issues/13988) | Fixed upstream in [#13995](https://github.com/seaweedfs/seaweedfs/pull/13995) | @KomalSrinivasan |
-| microsoft/playwright | Pushing a file to an Android device throws | [#44806](https://github.com/microsoft/playwright/pull/44806) | Folded into [#44808](https://github.com/microsoft/playwright/issues/44808); Android path still open | @KomalSrinivasan |
+| microsoft/playwright | Pushing a file to an Android device throws | [#44806](https://github.com/microsoft/playwright/pull/44806) | Cookie and timer cases fixed in [#44809](https://github.com/microsoft/playwright/pull/44809); Android path still open | @KomalSrinivasan |
 | apache/dubbo | REST `int` arguments built from a `Date` wrap negative | [#16736](https://github.com/apache/dubbo/pull/16736) | Open | @KomalSrinivasan |
-| dbeaver/dbeaver | Dates written to integer columns become 1901 | [#43491](https://github.com/dbeaver/dbeaver/pull/43491) | Approved once, awaiting merge | @KomalSrinivasan |
+| dbeaver/dbeaver | Dates written to integer columns become 1901 | [#43491](https://github.com/dbeaver/dbeaver/pull/43491) | Merged | @KomalSrinivasan |
 | gorhill/uBlock | A throttle can stall for good | [#3975](https://github.com/gorhill/uBlock/pull/3975) | Open | @KomalSrinivasan |
 
 ## Rules
