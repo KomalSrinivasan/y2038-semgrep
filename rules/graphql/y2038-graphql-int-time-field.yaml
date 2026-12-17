@@ -1,0 +1,15 @@
+rules:
+  - id: y2038-graphql-int-time-field
+    languages: [generic]
+    severity: WARNING
+    message: >-
+      Timestamp-named GraphQL field is typed Int, which the spec defines as signed 32-bit.
+      Epoch seconds overflow at 2038-01-19 03:14:07 UTC. Use a DateTime scalar or String (ISO 8601).
+    metadata:
+      category: correctness
+      references: [https://spec.graphql.org/October2021/#sec-Int]
+    paths:
+      include: ["*.graphql", "*.graphqls", "*.gql"]
+    patterns:
+      - pattern-regex: (?m)(?:^|[{(,])[ \t]*\w*(?:At|_at|[Tt]imestamp|[Ee]poch|[Ee]xpires|[Ee]xpiry|[Dd]eadline|(?:create|created|update|updated|delete|expire|start|end|event|commit)_?[Tt]ime)\s*(?:\([^)]*\))?\s*:\s*(?:\[\s*)*Int\b
+      - pattern-not-regex: (?m)#.*$
