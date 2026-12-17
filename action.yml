@@ -1,0 +1,38 @@
+name: y2038-semgrep
+description: Find Year 2038 bugs (Unix timestamps in 32-bit integers) with Semgrep
+branding:
+  icon: clock
+  color: orange
+inputs:
+  path:
+    description: Directory or file to scan
+    default: "."
+  fail:
+    description: Fail the job when findings are reported ("true" or "false")
+    default: "true"
+  include-info:
+    description: Also report INFO rules (MySQL TIMESTAMP, unsigned 32-bit fields)
+    default: "false"
+  sarif-file:
+    description: Optional path to write a SARIF report, for upload to code scanning
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install Semgrep
+      shell: bash
+      run: pip install --quiet semgrep==1.189.0
+    - name: Scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL: ${{ inputs.fail }}
+        INCLUDE_INFO: ${{ inputs.include-info }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        RULES: ${{ github.action_path }}/rules
+      run: |
+        args=(--config "$RULES" --metrics off --severity WARNING --severity ERROR)
+        [ "$INCLUDE_INFO" = "true" ] && args+=(--severity INFO)
+        [ "$FAIL" = "true" ] && args+=(--error)
+        [ -n "$SARIF_FILE" ] && args+=(--sarif-output "$SARIF_FILE")
+        semgrep "${args[@]}" "$SCAN_PATH"

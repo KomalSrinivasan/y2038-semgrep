@@ -15,6 +15,18 @@ uv tool install semgrep        # or: pip install semgrep / brew install semgrep
 semgrep --config rules/ /path/to/your/repo
 ```
 
+## GitHub Action
+
+```yaml
+- uses: actions/checkout@v5
+- uses: KomalSrinivasan/y2038-semgrep@v0
+  with:
+    path: .              # what to scan
+    fail: "true"         # fail the job on findings
+    include-info: "false"
+    sarif-file: ""       # e.g. y2038.sarif, then upload with github/codeql-action/upload-sarif
+```
+
 ## Bugs found so far
 
 I ran these rules over the 250 most-starred Python, Java, Go, JS and TS repos on GitHub. The first fixes:

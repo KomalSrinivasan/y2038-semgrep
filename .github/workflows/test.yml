@@ -36,3 +36,22 @@ jobs:
             echo "::error::Em dash found, use a hyphen, comma or period"
             exit 1
           fi
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Clean code passes
+        uses: ./
+        with:
+          path: scan/
+      - name: Known bugs are reported in SARIF
+        uses: ./
+        with:
+          path: rules/python/
+          fail: "false"
+          sarif-file: out.sarif
+      - name: Check SARIF has findings
+        run: |
+          n=$(jq '[.runs[].results[]] | length' out.sarif)
+          echo "findings: $n"
+          [ "$n" -gt 0 ]
