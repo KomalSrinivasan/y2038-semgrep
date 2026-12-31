@@ -10,6 +10,28 @@
         "@timestamp": { "type": "integer" },
         // ruleid: y2038-elasticsearch-integer-time-field
         "event.start_time": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "valid_until": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "validFrom": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "cert.not_after": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "not_before": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "valid_until_epoch": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "created_seconds": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "updated_secs": { "type": "integer" },
+        // ruleid: y2038-elasticsearch-integer-time-field
+        "epoch_seconds": { "type": "integer" },
+        // ok: y2038-elasticsearch-integer-time-field
+        "start_seconds": { "type": "integer" },
+        // ok: y2038-elasticsearch-integer-time-field
+        "endSecs": { "type": "integer" },
+        // ok: y2038-elasticsearch-integer-time-field
+        "seconds_until_expires_at": { "type": "integer" },
         // ok: y2038-elasticsearch-integer-time-field
         "updated_at": { "type": "date", "format": "epoch_second" },
         // ok: y2038-elasticsearch-integer-time-field
