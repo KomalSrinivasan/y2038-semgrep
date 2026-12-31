@@ -67,6 +67,7 @@ I ran these rules over the 500 most-starred Python, Java, Go, JS and TS repos on
 | `y2038-go-int32-time-field` | WARNING | struct fields like `ExpiresAt int32` |
 | `y2038-js-bitwise-truncate` | WARNING | `(Date.now() / 1000) \| 0`, `~~(...)` |
 | `y2038-js-write-int32` | WARNING | `buf.writeInt32BE(timestamp)`, `view.setInt32(0, ts)` |
+| `y2038-js-read-int32` | WARNING | `new Date(buf.readInt32LE(0) * 1000)`, `createdAt = view.getInt32(0)` |
 | `y2038-sql-int-epoch-column` | WARNING | `created_at INT` (`INTEGER` is skipped, it's 64-bit on SQLite) |
 | `y2038-sql-mysql-timestamp` | INFO | MySQL `TIMESTAMP` columns (fine on PostgreSQL) |
 | `y2038-graphql-int-time-field` | WARNING | `createdAt: Int` (GraphQL `Int` is 32-bit by spec) |

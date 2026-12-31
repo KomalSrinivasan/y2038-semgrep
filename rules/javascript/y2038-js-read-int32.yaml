@@ -1,0 +1,30 @@
+rules:
+  - id: y2038-js-read-int32
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Timestamp read as a signed 32-bit integer. Values after 2038-01-19 03:14:07 UTC come back
+      negative. Use a 64-bit field with readBigInt64BE/LE or getBigInt64. If the format is fixed
+      at 32 bits and allows unsigned values, readUInt32BE/LE or getUint32 lasts until 2106.
+    metadata:
+      category: correctness
+      references: [https://en.wikipedia.org/wiki/Year_2038_problem]
+    patterns:
+      - pattern-either:
+          - pattern: new Date($B.$READ(...) * 1000)
+          - pattern: new Date(1000 * $B.$READ(...))
+          - patterns:
+              - pattern-either:
+                  - pattern: $NAME = $B.$READ(...)
+                  - pattern: $NAME = $B.$READ(...) * 1000
+                  - pattern: "({$NAME: $B.$READ(...)})"
+                  - pattern: "({$NAME: $B.$READ(...) * 1000})"
+              - metavariable-regex:
+                  metavariable: $NAME
+                  regex: ^(?:.*\.)?#?(?:(?:\w*_|\w*[a-z0-9](?=[A-Z]))?(?i:(?:created|updated|modified|deleted|expires|expired|expire|issued|started|ended|start|end|login|logged_?in|seen|sent|received|published|scheduled|refreshed|synced|closed|opened|completed|cancell?ed|last_?(?:login|seen|used|modified|access|accessed|update|updated|active|activity|run|sync)|valid_?(?:until|from)|not_?(?:after|before))_?(?:at|time|ts|timestamp|epoch|secs|seconds))|\w*(?i:timestamp|unix_?time|epoch_?(?:sec|second|ms|milli|time)|since_?epoch)\w*)$
+              - metavariable-regex:
+                  metavariable: $NAME
+                  regex: ^(?!.*(?i:offset|delta|count|length|size|duration|ttl|timeout|interval|window|delay|high|low|(?:start|end)_?(?:seconds|secs))\w*$).*$
+      - metavariable-regex:
+          metavariable: $READ
+          regex: ^(?:readInt32(?:BE|LE)|getInt32)$
