@@ -12,6 +12,18 @@ expires_at = buf.readInt32LE(8) * 1000;
 this.lastSeenAt = buf.readInt32BE(12);
 // ruleid: y2038-js-read-int32
 const header = { version: 1, sentAt: buf.readInt32BE(16) };
+// ruleid: y2038-js-read-int32
+const quoted = { version: 1, "createdAt": buf.readInt32BE(0) };
+// ruleid: y2038-js-read-int32
+const quotedMs = { 'expires_at': buf.readInt32BE(0) * 1000 };
+// ruleid: y2038-js-read-int32
+const publishedAt = 1000 * buf.readInt32BE(0);
+// ruleid: y2038-js-read-int32
+const reversed = { updatedAt: 1000 * view.getInt32(0) };
+// ruleid: y2038-js-read-int32
+const validUntil = buf.readInt32BE(0);
+// ruleid: y2038-js-read-int32
+cert.notAfter = buf.readInt32BE(4);
 
 // ok: y2038-js-read-int32
 const c = new Date(buf.readUInt32LE(off) * 1000);
