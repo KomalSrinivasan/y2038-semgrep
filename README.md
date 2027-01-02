@@ -34,7 +34,7 @@ Also on the [GitHub Marketplace](https://github.com/marketplace/actions/y2038-se
 ```yaml
 repos:
   - repo: https://github.com/KomalSrinivasan/y2038-semgrep
-    rev: v0.3.0
+    rev: v0.4.0
     hooks:
       - id: y2038
 ```
